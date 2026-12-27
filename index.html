@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" id="meta-desc" content="Ares Galaxy P2P 2.6.0 — presentation of the modern peer-to-peer client for Windows: sharing, multi-source downloads, encrypted chat, streaming and IP protection.">
+<title>Ares Galaxy P2P 2.6.0 — Overview</title>
+<link rel="icon" type="image/png" href="assets/ares-galaxy-logo.png">
+<meta name="theme-color" content="#040e27">
+<style>
+  :root {
+    --bg: #030b1f;
+    --bg-soft: #071a40;
+    --surface: rgba(18, 52, 118, 0.42);
+    --surface-strong: rgba(28, 72, 150, 0.55);
+    --stroke: rgba(110, 175, 255, 0.24);
+    --stroke-strong: rgba(155, 205, 255, 0.44);
+    --text: #f8fbff;
+    --muted: #bacde9;
+    --faint: #8ea7ca;
+    --blue: #2f8cff;
+    --blue-bright: #62c4ff;
+    --blue-deep: #0b2f78;
+    --yellow: #ffd84d;
+    --amber: #ffb020;
+    --orange: #ff7a1a;
+    --white: #ffffff;
+    --warm: #ffb066;
+    --danger: #ff8b8b;
+    --radius-xl: 28px;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --shadow: 0 26px 74px rgba(0, 0, 0, 0.46);
+    --font: "Segoe UI Variable", "Segoe UI", "Inter", "Helvetica Neue", Tahoma, "Yu Gothic UI", "Meiryo", "Microsoft YaHei", Arial, sans-serif;
+    --mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+    --max: 1180px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-width: 320px;
+    overflow-x: clip;
+    font-family: var(--font);
+    color: var(--text);
+    line-height: 1.6;
+    background:
+      radial-gradient(1150px 700px at 6% -12%, rgba(34, 120, 255, 0.42), transparent 62%),
+      radial-gradient(950px 640px at 96% 0%, rgba(255, 150, 34, 0.22), transparent 60%),
+      radial-gradient(900px 650px at 16% 88%, rgba(255, 209, 64, 0.1), transparent 62%),
+      radial-gradient(1000px 740px at 88% 96%, rgba(32, 108, 255, 0.2), transparent 64%),
+      linear-gradient(180deg, #040e27 0%, #061735 46%, #030b1f 100%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.62;
+    background-image:
+      linear-gradient(rgba(120, 180, 255, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(120, 180, 255, 0.055) 1px, transparent 1px),
+      radial-gradient(1.6px 1.6px at 18% 24%, #ffffff 50%, transparent 52%),
+      radial-gradient(1.1px 1.1px at 36% 68%, rgba(255, 255, 255, 0.9) 50%, transparent 52%),
+      radial-gradient(1.9px 1.9px at 52% 16%, #ffe27a 50%, transparent 52%),
+      radial-gradient(1.1px 1.1px at 66% 42%, #ffffff 50%, transparent 52%),
+      radial-gradient(1.5px 1.5px at 82% 22%, rgba(255, 255, 255, 0.85) 50%, transparent 52%),
+      radial-gradient(1.3px 1.3px at 90% 62%, #ffb44a 50%, transparent 52%),
+      radial-gradient(1.1px 1.1px at 74% 80%, #ffffff 50%, transparent 52%),
+      radial-gradient(1.5px 1.5px at 12% 84%, rgba(255, 255, 255, 0.8) 50%, transparent 52%),
+      radial-gradient(1px 1px at 46% 90%, #9fd4ff 50%, transparent 52%);
+    background-size: 64px 64px, 64px 64px, 560px 560px, 440px 440px, 660px 660px, 390px 390px, 590px 590px, 480px 480px, 630px 630px, 510px 510px, 550px 550px;
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.82) 55%, rgba(0, 0, 0, 0.45) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.82) 55%, rgba(0, 0, 0, 0.45) 100%);
+    z-index: -2;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    right: -170px;
+    bottom: -190px;
+    width: 640px;
+    height: 640px;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.085;
+    background: url("assets/ares-galaxy-logo.png") center / contain no-repeat;
+    filter: blur(0.4px) saturate(1.2);
+    transform: rotate(-12deg);
+  }
+
+  a { color: inherit; }
+  button { font: inherit; }
+  .skip-link {
+    position: absolute;
+    inset-inline-start: 16px;
+    top: -80px;
+    z-index: 100;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--yellow), var(--orange));
+    color: #04122e;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .skip-link:focus { top: 16px; }
+
+  .wrap {
+    width: min(calc(100% - 40px), var(--max));
+    margin-inline: auto;
+  }
+
+  /* Header */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid rgba(110, 175, 255, 0.16);
+    background: rgba(4, 13, 36, 0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  .site-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(47, 140, 255, 0.75) 18%, rgba(255, 216, 77, 0.85) 50%, rgba(255, 122, 26, 0.75) 78%, transparent);
+    opacity: 0.75;
+  }
+  .header-inner {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    min-width: 0;
+  }
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, #102b60, #030b1f 70%);
+    border: 1px solid rgba(160, 210, 255, 0.5);
+    box-shadow: 0 0 0 3px rgba(47, 140, 255, 0.18), 0 10px 28px rgba(47, 140, 255, 0.35), 0 0 24px rgba(255, 180, 40, 0.15);
+    overflow: hidden;
+    padding: 0;
+  }
+  .brand-mark img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+  .brand-text strong { font-size: 0.98rem; letter-spacing: 0.01em; white-space: nowrap; }
+  .brand-text span {
+    color: #ffdc8a;
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .header-actions { display: flex; align-items: center; gap: 12px; }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .lang-picker { position: relative; display: inline-flex; align-items: center; }
+  .lang-picker > svg {
+    position: absolute;
+    inset-inline-start: 11px;
+    width: 15px;
+    height: 15px;
+    color: var(--yellow);
+    pointer-events: none;
+  }
+  .lang-select {
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    max-width: 168px;
+    padding: 8px 30px 8px 34px;
+    border-radius: 999px;
+    border: 1px solid rgba(130, 190, 255, 0.32);
+    background-color: rgba(12, 38, 86, 0.72);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffd84d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 13px 13px;
+    color: #e6f1ff;
+    font: inherit;
+    font-size: 0.79rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-overflow: ellipsis;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 22px rgba(0, 0, 0, 0.22);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .lang-select:hover { border-color: rgba(255, 216, 77, 0.55); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 20px rgba(255, 176, 32, 0.18); }
+  .lang-select option { background: #071a40; color: #f8fbff; }
+  html[dir="rtl"] .lang-select { padding: 8px 34px 8px 30px; background-position: left 10px center; }
+  html[dir="rtl"] .lang-picker > svg { inset-inline-start: auto; right: 11px; }
+  .lang-select:focus-visible,
+  .btn:focus-visible,
+  a:focus-visible {
+    outline: 3px solid rgba(255, 216, 77, 0.75);
+    outline-offset: 3px;
+  }
+
+  /* Hero */
+  .hero { position: relative; isolation: isolate; padding: 84px 0 54px; }
+  .hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 560px;
+    max-width: 100%;
+    height: 560px;
+    right: 0;
+    top: -80px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 36%, rgba(255, 216, 77, 0.22), rgba(255, 122, 26, 0.13) 42%, transparent 70%);
+    filter: blur(26px);
+    pointer-events: none;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr);
+    gap: 54px;
+    align-items: center;
+  }
+  .hero-grid > * { min-width: 0; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 20px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 216, 77, 0.36);
+    background: linear-gradient(90deg, rgba(47, 140, 255, 0.18), rgba(255, 122, 26, 0.1));
+    color: #ffe6a3;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .eyebrow-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--yellow);
+    box-shadow: 0 0 0 4px rgba(255, 216, 77, 0.16), 0 0 16px rgba(255, 176, 32, 0.7);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(2.35rem, 5.2vw, 4.45rem);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    font-weight: 800;
+    text-wrap: balance;
+  }
+  .gradient-text {
+    background: linear-gradient(100deg, #ffffff 4%, #ffe37a 32%, #ffb020 62%, #ff7a1a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-lead {
+    max-width: 630px;
+    margin: 24px 0 0;
+    color: #c8daf4;
+    font-size: clamp(1.02rem, 1.6vw, 1.18rem);
+    line-height: 1.72;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 11px 19px;
+    border-radius: 13px;
+    text-decoration: none;
+    font-weight: 750;
+    font-size: 0.93rem;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .btn svg { width: 17px; height: 17px; }
+  .btn-primary {
+    color: #04122e;
+    background: linear-gradient(135deg, #ffe06b, #ffb020 52%, #ff7a1a);
+    box-shadow: 0 12px 34px rgba(255, 154, 34, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); }
+  .btn-ghost {
+    color: var(--text);
+    border: 1px solid rgba(150, 205, 255, 0.36);
+    background: rgba(20, 56, 120, 0.32);
+  }
+  .btn-ghost:hover { background: rgba(47, 140, 255, 0.18); border-color: rgba(150, 205, 255, 0.6); transform: translateY(-2px); }
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 26px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(120, 180, 255, 0.24);
+    background: rgba(12, 38, 88, 0.48);
+    color: #dbe9ff;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .chip svg { width: 14px; height: 14px; color: var(--yellow); }
+  .chip:nth-child(2) svg { color: var(--blue-bright); }
+  .chip:nth-child(3) svg { color: #ffad5c; }
+  .chip:nth-child(4) svg { color: #ffffff; }
+
+  /* Hero visual */
+  .hero-visual {
+    position: relative;
+    min-height: 440px;
+    display: grid;
+    place-items: center;
+  }
+  .visual-glow {
+    position: absolute;
+    inset: 6% 0 2% 2%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(47, 140, 255, 0.45), rgba(255, 168, 38, 0.18) 42%, transparent 70%);
+    filter: blur(26px);
+  }
+  .network-card {
+    position: relative;
+    width: 100%;
+    max-width: 490px;
+    aspect-ratio: 1 / 1;
+    border-radius: 36px;
+    border: 1px solid rgba(120, 185, 255, 0.34);
+    background:
+      radial-gradient(circle at 50% 48%, rgba(35, 112, 255, 0.34), transparent 48%),
+      radial-gradient(circle at 82% 12%, rgba(255, 160, 42, 0.16), transparent 42%),
+      linear-gradient(160deg, rgba(19, 52, 115, 0.78), rgba(4, 15, 40, 0.92));
+    box-shadow: 0 28px 78px rgba(0, 0, 0, 0.45), 0 0 70px rgba(34, 120, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+  }
+  .network-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.8;
+    background-image:
+      radial-gradient(1.6px 1.6px at 16% 22%, #ffffff 50%, transparent 52%),
+      radial-gradient(1.2px 1.2px at 78% 14%, #ffe27a 50%, transparent 52%),
+      radial-gradient(1.4px 1.4px at 88% 72%, #ffffff 50%, transparent 52%),
+      radial-gradient(1.2px 1.2px at 28% 82%, #8fd0ff 50%, transparent 52%),
+      radial-gradient(1px 1px at 52% 92%, #ffffff 50%, transparent 52%);
+    background-size: 240px 240px, 300px 300px, 260px 260px, 280px 280px, 220px 220px;
+  }
+  .orbit-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .orbit-ring.ring-a {
+    width: 94%;
+    height: 40%;
+    border: 1.5px solid rgba(255, 216, 77, 0.5);
+    box-shadow: 0 0 24px rgba(255, 176, 32, 0.18);
+    transform: translate(-50%, -50%) rotate(-24deg);
+  }
+  .orbit-ring.ring-b {
+    width: 88%;
+    height: 58%;
+    border: 1.5px solid rgba(98, 196, 255, 0.46);
+    box-shadow: 0 0 24px rgba(47, 140, 255, 0.2);
+    transform: translate(-50%, -50%) rotate(35deg);
+  }
+  .orbit-ring::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--yellow);
+    box-shadow: 0 0 16px var(--yellow);
+    transform: translateY(-50%);
+  }
+  .orbit-ring.ring-b::after {
+    right: auto;
+    left: 15%;
+    top: 4%;
+    background: var(--blue-bright);
+    box-shadow: 0 0 16px var(--blue-bright);
+  }
+  .hero-logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    width: 78%;
+    height: auto;
+    display: block;
+    border-radius: 50%;
+    filter: drop-shadow(0 26px 44px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 34px rgba(47, 140, 255, 0.45));
+    transform: translate(-50%, -50%);
+    animation: logo-float 6s ease-in-out infinite;
+    user-select: none;
+    pointer-events: none;
+  }
+  @keyframes logo-float {
+    0%, 100% { transform: translate(-50%, -52%); }
+    50% { transform: translate(-50%, -48%); }
+  }
+  .float-tag {
+    position: absolute;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(140, 195, 255, 0.3);
+    background: rgba(4, 14, 38, 0.88);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 24px rgba(47, 140, 255, 0.12);
+    backdrop-filter: blur(10px);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #f2f8ff;
+    white-space: nowrap;
+  }
+  .float-tag svg { width: 15px; height: 15px; }
+  .float-tag.tag-one svg { color: var(--yellow); }
+  .float-tag.tag-two svg { color: var(--blue-bright); }
+  .float-tag.tag-three svg { color: #ff9a4a; }
+  .float-tag.tag-one { top: 9%; inset-inline-end: -2%; }
+  .float-tag.tag-two { bottom: 12%; inset-inline-start: -3%; }
+  .float-tag.tag-three { top: 46%; inset-inline-start: -6%; }
+
+  /* Sections */
+  section { padding: 64px 0; scroll-margin-top: 86px; }
+  .section-head { max-width: 720px; margin-bottom: 34px; }
+  .section-kicker {
+    display: inline-block;
+    width: fit-content;
+    margin: 0 0 11px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #ffe06b, #ff9a2e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  h2 {
+    margin: 0;
+    font-size: clamp(1.75rem, 3.3vw, 2.65rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .section-intro {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 1.02rem;
+    line-height: 1.72;
+  }
+
+  /* Overview */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 22px;
+    align-items: stretch;
+  }
+  .panel {
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(155deg, rgba(20, 58, 128, 0.55), rgba(5, 20, 54, 0.62));
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  }
+  .overview-copy { padding: 30px; }
+  .overview-copy p { margin: 0; color: #c9daf3; font-size: 1.02rem; line-height: 1.78; }
+  .overview-copy p + p { margin-top: 16px; }
+  .overview-copy strong { color: var(--text); }
+  .merit-list {
+    padding: 26px 28px;
+    display: grid;
+    gap: 16px;
+    align-content: center;
+  }
+  .merit-item { display: flex; gap: 13px; align-items: flex-start; }
+  .merit-icon {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, rgba(47, 140, 255, 0.26), rgba(255, 122, 26, 0.1));
+    border: 1px solid rgba(120, 185, 255, 0.38);
+    color: var(--yellow);
+  }
+  .merit-icon svg { width: 17px; height: 17px; }
+  .merit-item:nth-child(2) .merit-icon { color: var(--blue-bright); }
+  .merit-item:nth-child(3) .merit-icon { color: #ff9a4a; }
+  .merit-item:nth-child(4) .merit-icon { color: #ffffff; }
+  .merit-item strong { display: block; font-size: 0.92rem; margin-bottom: 2px; }
+  .merit-item span { display: block; color: var(--muted); font-size: 0.84rem; line-height: 1.5; }
+
+  /* Feature cards */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .feature-card {
+    position: relative;
+    padding: 25px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--stroke);
+    background: linear-gradient(155deg, rgba(20, 58, 128, 0.5), rgba(6, 22, 58, 0.58));
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    overflow: hidden;
+  }
+  .feature-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--blue-bright) 32%, var(--yellow) 62%, var(--orange));
+    opacity: 0.85;
+  }
+  .feature-card::after {
+    content: "";
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    top: -90px;
+    right: -70px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 176, 32, 0.22), transparent 68%);
+    opacity: 0;
+    transition: opacity 0.22s ease;
+  }
+  .feature-card:hover { transform: translateY(-4px); border-color: rgba(255, 200, 90, 0.42); }
+  .feature-card:hover::after { opacity: 1; }
+  .feature-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 17px;
+    border-radius: 13px;
+    color: var(--yellow);
+    background: linear-gradient(145deg, rgba(47, 140, 255, 0.34), rgba(255, 122, 26, 0.12));
+    border: 1px solid rgba(120, 185, 255, 0.4);
+    box-shadow: 0 8px 20px rgba(8, 30, 84, 0.35);
+  }
+  .feature-card:nth-child(2) .feature-icon { color: var(--blue-bright); }
+  .feature-card:nth-child(3) .feature-icon { color: #ff9a4a; }
+  .feature-card:nth-child(4) .feature-icon { color: #ffffff; }
+  .feature-card:nth-child(5) .feature-icon { color: var(--yellow); }
+  .feature-card:nth-child(6) .feature-icon { color: var(--blue-bright); }
+  .feature-icon svg { width: 22px; height: 22px; }
+  .feature-card h3 { margin: 0 0 8px; font-size: 1.04rem; letter-spacing: -0.01em; }
+  .feature-card p { margin: 0; color: var(--muted); font-size: 0.89rem; line-height: 1.65; }
+  .feature-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .feature-tags span {
+    padding: 4px 7px;
+    border-radius: 7px;
+    background: rgba(47, 140, 255, 0.12);
+    border: 1px solid rgba(120, 185, 255, 0.18);
+    color: #cfe0f7;
+    font-size: 0.68rem;
+    font-weight: 650;
+    letter-spacing: 0.02em;
+  }
+
+  /* Highlights band */
+  .band {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    border: 1px solid rgba(255, 200, 90, 0.26);
+    background:
+      radial-gradient(700px 280px at 88% 0%, rgba(255, 176, 32, 0.18), transparent 64%),
+      radial-gradient(600px 320px at 4% 100%, rgba(47, 140, 255, 0.24), transparent 62%),
+      linear-gradient(145deg, rgba(10, 38, 102, 0.94), rgba(4, 15, 42, 0.95));
+    padding: 34px;
+    box-shadow: var(--shadow);
+  }
+  .band::after {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    right: -70px;
+    bottom: -120px;
+    background: url("assets/ares-galaxy-logo.png") center / contain no-repeat;
+    opacity: 0.1;
+    transform: rotate(-8deg);
+    pointer-events: none;
+  }
+  .band > * { position: relative; z-index: 1; }
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 26px;
+  }
+  .pillar {
+    padding-inline-end: 18px;
+    border-inline-end: 1px solid rgba(140, 195, 255, 0.16);
+  }
+  .pillar:last-child { border-inline-end: 0; padding-inline-end: 0; }
+  .pillar-num {
+    display: block;
+    margin-bottom: 10px;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--yellow);
+    letter-spacing: 0.08em;
+  }
+  .pillar:nth-child(2) .pillar-num { color: var(--blue-bright); }
+  .pillar:nth-child(3) .pillar-num { color: #ff9a4a; }
+  .pillar:nth-child(4) .pillar-num { color: #ffffff; }
+  .pillar strong { display: block; font-size: 1rem; margin-bottom: 5px; }
+  .pillar p { margin: 0; color: var(--muted); font-size: 0.84rem; line-height: 1.55; }
+
+  /* Steps */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    counter-reset: step;
+  }
+  .step {
+    position: relative;
+    padding: 24px 20px 22px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--stroke);
+    background: linear-gradient(160deg, rgba(18, 52, 118, 0.46), rgba(5, 18, 48, 0.56));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+  .step::before {
+    counter-increment: step;
+    content: counter(step, decimal-leading-zero);
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 15px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, var(--yellow), var(--orange));
+    border: 1px solid rgba(255, 224, 130, 0.7);
+    color: #071a3d;
+    box-shadow: 0 6px 18px rgba(255, 122, 26, 0.28);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+  .step h3 { margin: 0 0 7px; font-size: 0.98rem; }
+  .step p { margin: 0; color: var(--muted); font-size: 0.85rem; line-height: 1.58; }
+
+  /* Security & transparency */
+  .security-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .security-card {
+    padding: 26px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--stroke);
+    background: linear-gradient(155deg, rgba(20, 58, 128, 0.48), rgba(5, 20, 54, 0.58));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+  .security-title {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 12px;
+  }
+  .security-title svg { width: 20px; height: 20px; flex: 0 0 auto; color: var(--yellow); }
+  .security-card:nth-child(2) .security-title svg { color: var(--blue-bright); }
+  .security-title h3 { margin: 0; font-size: 1rem; }
+  .security-card p { margin: 0; color: var(--muted); font-size: 0.89rem; line-height: 1.68; }
+  .security-card p + p { margin-top: 10px; }
+  .security-card strong { color: #eaf4ff; }
+  .notice {
+    margin-top: 16px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 154, 46, 0.42);
+    background: rgba(255, 122, 26, 0.12);
+    color: #ffe0bf;
+    font-size: 0.82rem;
+    line-height: 1.58;
+  }
+  .notice strong { color: #ffd27a; }
+
+  /* Quick start */
+  .start-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .start-card {
+    padding: 25px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--stroke);
+    background: linear-gradient(160deg, rgba(18, 52, 118, 0.46), rgba(5, 18, 48, 0.56));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+  .start-card:nth-child(2) { border-color: rgba(255, 200, 90, 0.3); }
+  .start-card:nth-child(3) { border-color: rgba(98, 196, 255, 0.32); }
+  .start-card h3 { margin: 0 0 9px; font-size: 1rem; }
+  .start-card p { margin: 0; color: var(--muted); font-size: 0.87rem; line-height: 1.63; }
+  .file-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
+  .file-list li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    background: rgba(3, 12, 34, 0.62);
+    border: 1px solid rgba(120, 185, 255, 0.16);
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: #dce9fa;
+    overflow-wrap: anywhere;
+  }
+  .file-list svg { width: 14px; height: 14px; flex: 0 0 auto; color: var(--yellow); }
+
+  /* Footer */
+  footer {
+    margin-top: 50px;
+    padding: 28px 0 36px;
+    border-top: 1px solid rgba(255, 200, 90, 0.18);
+    color: var(--faint);
+    font-size: 0.8rem;
+  }
+  .footer-inner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .footer-brand { display: flex; align-items: center; gap: 10px; color: #dce9fa; font-weight: 700; }
+  .footer-brand .brand-mark { width: 34px; height: 34px; border-radius: 50%; box-shadow: none; }
+  .footer-brand .brand-mark img { width: 100%; height: 100%; }
+  .footer-note { max-width: 660px; line-height: 1.6; }
+
+  /* Language / RTL adjustments */
+  html[lang="ar"] .eyebrow,
+  html[lang="ar"] .section-kicker,
+  html[lang="ar"] .pillar-num { letter-spacing: 0; text-transform: none; }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .hero { padding-top: 56px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 38px; }
+    .hero-visual { min-height: 360px; width: 100%; max-width: 490px; margin-inline: auto; }
+    .network-card { max-width: 430px; }
+    .overview-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pillar:nth-child(2) { border-inline-end: 0; }
+    .pillar:nth-child(3), .pillar:nth-child(4) { padding-top: 4px; }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .start-grid { grid-template-columns: 1fr; }
+    .band::after { width: 260px; height: 260px; }
+  }
+  @media (max-width: 640px) {
+    .wrap { width: min(calc(100% - 28px), var(--max)); }
+    .header-inner { min-height: 64px; gap: 10px; }
+    .brand { gap: 9px; }
+    .brand-text strong { font-size: 0.9rem; }
+    .brand-text span { display: none; }
+    .lang-select { padding: 7px 26px 7px 30px; max-width: 134px; font-size: 0.74rem; }
+    html[dir="rtl"] .lang-select { padding: 7px 30px 7px 26px; }
+    .hero { padding: 44px 0 36px; }
+    .hero::before { width: 380px; height: 380px; right: 0; top: -60px; }
+    section { padding: 46px 0; }
+    .hero-visual { min-height: 310px; }
+    .float-tag { font-size: 0.68rem; padding: 7px 9px; }
+    .float-tag.tag-one { inset-inline-end: 0; top: 2%; }
+    .float-tag.tag-two { inset-inline-start: 0; bottom: 3%; }
+    .float-tag.tag-three { inset-inline-start: 0; top: 48%; }
+    body::after { width: 360px; height: 360px; right: -150px; bottom: -110px; opacity: 0.07; }
+    .features-grid, .security-grid, .steps, .pillars { grid-template-columns: 1fr; }
+    .pillar { border-inline-end: 0; padding-inline-end: 0; padding-bottom: 16px; border-bottom: 1px solid rgba(140, 195, 255, 0.16); }
+    .pillar:last-child { border-bottom: 0; padding-bottom: 0; }
+    .band { padding: 24px 20px; }
+    .band::after { width: 200px; height: 200px; right: -60px; bottom: -80px; }
+    .overview-copy, .overview-copy + .merit-list { padding: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  @media print {
+    body { background: #fff !important; color: #101820; }
+    body::before, body::after, .site-header, .hero::before, .hero-actions, .float-tag, .visual-glow,
+    .orbit-ring, .band::after, .network-card::before, .feature-card::before, .feature-card::after {
+      background: none !important;
+      box-shadow: none !important;
+      display: none !important;
+    }
+    .section-kicker, .gradient-text {
+      background: none !important;
+      color: #0b2f78 !important;
+      -webkit-text-fill-color: #0b2f78 !important;
+    }
+    .wrap { width: 100%; }
+    .panel, .feature-card, .band, .step, .security-card, .start-card, .network-card {
+      background: #fff !important;
+      border-color: #d7e0e8 !important;
+      box-shadow: none !important;
+      color: #101820 !important;
+    }
+    .hero-logo { animation: none; transform: translate(-50%, -50%); }
+    strong, .overview-copy strong, .security-card strong, .notice strong { color: #101820 !important; }
+    p, .feature-card p, .pillar p, .step p, .security-card p, .start-card p, .merit-item span, .overview-copy p { color: #33414f !important; }
+    .chip, .feature-tags span, .file-list li, .notice { color: #24303b !important; background: #f4f7fa !important; border-color: #d7e0e8 !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><circle cx="12" cy="12" r="2.6"/>
+      <path d="M10.6 7.1 11 9.5M13.4 7.1 13 9.5M6.6 15.8l3.2-2.1M17.4 15.8l-3.2-2.1"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.4 4.4M8.3 10.8h5M10.8 8.3v5"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v11M7.7 10.2 12 14.5l4.3-4.3M4 18.5v1.7h16v-1.7"/>
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17h-6l-4.5 3v-3H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5Z"/>
+      <path d="M8 9.5h8M8 12.7h5"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3.2 19 6v5.2c0 4.4-2.8 7.6-7 9.4-4.2-1.8-7-5-7-9.4V6l7-2.8Z"/>
+      <path d="m9 11.8 2 2 4.2-4.2"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 5.5v13l10-6.5-10-6.5Z"/>
+      <path d="M4 7.2v9.6M20 7.2v9.6" opacity=".55"/>
+    </symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 5.7 10.7 4v7.2H4V5.7ZM12.2 3.8 20 2.5v8.7h-7.8V3.8ZM4 12.7h6.7V20L4 18.3v-5.6ZM12.2 12.7H20v8.8l-7.8-1.4v-7.4Z"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="10.3" width="14" height="9.7" rx="2"/><path d="M8.2 10.3V7.8a3.8 3.8 0 0 1 7.6 0v2.5M12 14.1v2.3"/>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m5 12.5 4.3 4.3L19 7"/>
+    </symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 3.5h7l4 4v13H6v-17Z"/><path d="M13 3.5v4h4M9 12h6M9 15.5h6"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5"/>
+    </symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="8.4"/><path d="M3.8 12h16.4M12 3.6c2.2 2.3 3.3 5.2 3.3 8.4s-1.1 6.1-3.3 8.4c-2.2-2.3-3.3-5.2-3.3-8.4S9.8 5.9 12 3.6Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Ares Galaxy P2P 2.6.0">
+      <span class="brand-mark" aria-hidden="true"><img src="assets/ares-galaxy-logo.png" alt="" width="40" height="40"></span>
+      <span class="brand-text">
+        <strong>Ares Galaxy P2P</strong>
+        <span data-i18n="ui.brandSub">Version 2.6.0 · Windows</span>
+      </span>
+    </a>
+    <div class="header-actions">
+      <div class="lang-picker">
+        <svg aria-hidden="true"><use href="#i-globe"></use></svg>
+        <label class="sr-only" for="lang-select" data-i18n="ui.langLabel">Language</label>
+        <select id="lang-select" class="lang-select" aria-label="Language">
+          <option value="en" lang="en">English</option>
+          <option value="ar" lang="ar">العربية</option>
+          <option value="zh" lang="zh">中文</option>
+          <option value="cs" lang="cs">Čeština</option>
+          <option value="da" lang="da">Dansk</option>
+          <option value="nl" lang="nl">Nederlands</option>
+          <option value="fi" lang="fi">Suomi</option>
+          <option value="fr" lang="fr">Français</option>
+          <option value="de" lang="de">Deutsch</option>
+          <option value="it" lang="it">Italiano</option>
+          <option value="ja" lang="ja">日本語</option>
+          <option value="ky" lang="ky">Кыргызча</option>
+          <option value="pl" lang="pl">Polski</option>
+          <option value="pt" lang="pt">Português</option>
+          <option value="ru" lang="ru">Русский</option>
+          <option value="sk" lang="sk">Slovenčina</option>
+          <option value="es" lang="es">Español</option>
+          <option value="sv" lang="sv">Svenska</option>
+          <option value="tr" lang="tr">Türkçe</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap" id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> <span data-i18n="hero.eyebrow">A new generation of Windows P2P</span></p>
+          <h1 id="hero-title"><span data-i18n="hero.title1">P2P sharing,</span><br><span class="gradient-text" data-i18n="hero.title2">reimagined for Windows.</span></h1>
+          <p class="hero-lead" data-i18n="hero.lead">Ares Galaxy P2P 2.6.0 is a modernized edition of the classic Ares client, rebuilt for Windows 11. Keep search, file sharing, chat rooms and streaming — powered by true serverless P2P, hybrid technology and encrypted supernodes, with optional fail-closed IP protection.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#features"><span data-i18n="hero.ctaFeatures">Explore the features</span> <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+            <a class="btn btn-ghost" href="#start" data-i18n="hero.ctaStart">Quick start</a>
+          </div>
+          <div class="hero-badges">
+            <span class="chip"><svg aria-hidden="true"><use href="#i-lock"></use></svg> <span data-i18n="hero.chip1">AEAD encryption</span></span>
+            <span class="chip"><svg aria-hidden="true"><use href="#i-network"></use></svg> <span data-i18n="hero.chip2">Serverless P2P</span></span>
+            <span class="chip"><svg aria-hidden="true"><use href="#i-shield"></use></svg> <span data-i18n="hero.chip3">Fail-closed IP protection</span></span>
+            <span class="chip"><svg aria-hidden="true"><use href="#i-windows"></use></svg> <span data-i18n="hero.chip4">Installer + portable</span></span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-glow"></div>
+          <div class="network-card">
+            <span class="orbit-ring ring-a"></span>
+            <span class="orbit-ring ring-b"></span>
+            <img class="hero-logo" src="assets/ares-galaxy-logo.png" alt="" width="1254" height="1254">
+          </div>
+          <div class="float-tag tag-one"><svg><use href="#i-lock"></use></svg> AES-256-GCM</div>
+          <div class="float-tag tag-two"><svg><use href="#i-network"></use></svg> <span data-i18n="hero.tag2">Connected peers</span></div>
+          <div class="float-tag tag-three"><svg><use href="#i-shield"></use></svg> <span data-i18n="hero.tag3">Masked IP</span></div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <section id="about" aria-labelledby="what-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker" data-i18n="what.kicker">What is it?</p>
+        <h2 id="what-title" data-i18n="what.title">A complete P2P client, built for today</h2>
+        <p class="section-intro" data-i18n="what.intro">Ares Galaxy P2P 2.6.0 brings together the best of the classic Ares experience and an upgraded network stack. One application to search, share, download, chat and enjoy media — without friction.</p>
+      </div>
+      <div class="overview-grid">
+        <div class="panel overview-copy">
+          <p data-i18n-html="what.p1"><strong>Ares Galaxy P2P 2.6.0</strong> is a peer-to-peer file-sharing application for Windows that connects users directly. Its architecture is built on <strong>true serverless P2P</strong>: <strong>hybrid technology</strong> combines direct peer connections with <strong>encrypted supernodes</strong>, letting users discover each other and exchange files or messages even behind challenging network setups.</p>
+          <p data-i18n-html="what.p2">The interface brings everything into one place: multi-criteria search, shared files, active transfers, media player, chat rooms and network settings. Sensitive exchanges are protected with authenticated encryption, and optional <strong>IP address protection</strong> routes application traffic through a SOCKS5 proxy when you need it.</p>
+          <p data-i18n-html="what.p3">Available as a <strong>Windows installer</strong> or a <strong>portable archive</strong>.</p>
+        </div>
+        <div class="panel merit-list">
+          <div class="merit-item">
+            <span class="merit-icon"><svg><use href="#i-spark"></use></svg></span>
+            <div><strong data-i18n="merit1.title">Modernized experience</strong><span data-i18n="merit1.text">Clear interface in multiple languages, recent formats supported and file-type filters.</span></div>
+          </div>
+          <div class="merit-item">
+            <span class="merit-icon"><svg><use href="#i-network"></use></svg></span>
+            <div><strong data-i18n="merit2.title">Resilient networking</strong><span data-i18n="merit2.text">Hybrid technology and encrypted supernodes for peer discovery and transfers, with no central server.</span></div>
+          </div>
+          <div class="merit-item">
+            <span class="merit-icon"><svg><use href="#i-lock"></use></svg></span>
+            <div><strong data-i18n="merit3.title">Privacy by design</strong><span data-i18n="merit3.text">Encrypted chat rooms and supernodes with no plaintext fallback, plus optional IP protection.</span></div>
+          </div>
+          <div class="merit-item">
+            <span class="merit-icon"><svg><use href="#i-check"></use></svg></span>
+            <div><strong data-i18n="merit4.title">Ready to use</strong><span data-i18n="merit4.text">Silent installer, portable archive, signed binaries and published SHA-256 checksums.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker" data-i18n="features.kicker">Features</p>
+        <h2 id="features-title" data-i18n="features.title">Everything Ares Galaxy 2.6.0 can do</h2>
+        <p class="section-intro" data-i18n="features.intro">From essential P2P sharing to community tools and security controls, everything is integrated into one coherent experience.</p>
+      </div>
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon"><svg><use href="#i-search"></use></svg></div>
+          <h3 data-i18n="f1.title">P2P search &amp; sharing</h3>
+          <p data-i18n="f1.text">Share your folders and find files by keyword across the Ares network. Results travel between encrypted supernodes and connected peers to broaden discovery.</p>
+          <div class="feature-tags"><span data-i18n="f1.tag1">Encrypted supernodes</span><span data-i18n="f1.tag2">Keywords</span><span data-i18n="f1.tag3">Distributed index</span></div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon"><svg><use href="#i-download"></use></svg></div>
+          <h3 data-i18n="f2.title">Multi-source downloads</h3>
+          <p data-i18n="f2.text">Assemble a file from several peers with segmentation, resume support, and direct or hybrid-network transfers. P2P exchanges make the most of available sources.</p>
+          <div class="feature-tags"><span data-i18n="f2.tag1">Multi-source</span><span data-i18n="f2.tag2">Resume</span><span data-i18n="f2.tag3">Segments</span></div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon"><svg><use href="#i-chat"></use></svg></div>
+          <h3 data-i18n="f3.title">Encrypted chat rooms</h3>
+          <p data-i18n="f3.text">Host your own room or join community ones. Public and private messages, shared files inside chat, avatars, emojis, accents and input history are included.</p>
+          <div class="feature-tags"><span>ECDH-P256</span><span>HKDF-SHA256</span><span>AES-256-GCM</span></div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon"><svg><use href="#i-play"></use></svg></div>
+          <h3 data-i18n="f4.title">Streaming &amp; built-in player</h3>
+          <p data-i18n="f4.text">Preview or listen to media without leaving Ares. The integrated player handles audio/video streams and common formats, including Ogg Vorbis.</p>
+          <div class="feature-tags"><span data-i18n="f4.tag1">Audio / Video</span><span>Ogg Vorbis</span><span data-i18n="f4.tag2">Direct streams</span></div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon"><svg><use href="#i-shield"></use></svg></div>
+          <h3 data-i18n="f5.title">IP protection &amp; proxy</h3>
+          <p data-i18n="f5.text">Pick a Tor, Tor Browser, Anyone.io or custom SOCKS5 provider. The displayed IP is masked and fail-closed mode blocks any unauthorized direct traffic.</p>
+          <div class="feature-tags"><span>SOCKS5</span><span data-i18n="f5.tag1">Fail-closed</span><span data-i18n="f5.tag2">Proxy check</span></div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon"><svg><use href="#i-windows"></use></svg></div>
+          <h3 data-i18n="f6.title">Windows 11 comfort</h3>
+          <p data-i18n="f6.text">Multilingual interface, file-type filters, silent installer or portable archive, signed binaries and SHA-256 checksums for every deliverable.</p>
+          <div class="feature-tags"><span data-i18n="f6.tag1">Installer</span><span data-i18n="f6.tag2">Portable</span><span data-i18n="f6.tag3">Signed</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="band">
+        <div class="section-head" style="margin-bottom:0">
+          <p class="section-kicker" data-i18n="why.kicker">Why choose Ares 2.6.0</p>
+          <h2 id="why-title" data-i18n="why.title">Four pillars for more dependable P2P</h2>
+        </div>
+        <div class="pillars">
+          <div class="pillar">
+            <span class="pillar-num" data-i18n="p1.num">01 / CONTINUITY</span>
+            <strong data-i18n="p1.title">The Ares legacy</strong>
+            <p data-i18n="p1.text">Encrypted supernodes, search and chat rooms that made Ares distinctive — preserved in a refreshed, maintainable client.</p>
+          </div>
+          <div class="pillar">
+            <span class="pillar-num" data-i18n="p2.num">02 / RESILIENCE</span>
+            <strong data-i18n="p2.title">Hybrid technology</strong>
+            <p data-i18n="p2.text">Direct peer connections and encrypted supernodes: the best of both worlds to connect users and keep exchanges flowing as the network changes.</p>
+          </div>
+          <div class="pillar">
+            <span class="pillar-num" data-i18n="p3.num">03 / SECURITY</span>
+            <strong data-i18n="p3.title">Encryption &amp; IP protection</strong>
+            <p data-i18n="p3.text">Authenticated exchanges with no plaintext fallback, plus optional IP protection that blocks direct leaks instead of ignoring them.</p>
+          </div>
+          <div class="pillar">
+            <span class="pillar-num" data-i18n="p4.num">04 / SIMPLICITY</span>
+            <strong data-i18n="p4.title">Ready for everyone</strong>
+            <p data-i18n="p4.text">Classic installer or portable build, multilingual interface, isolated profiles and checksum-verifiable deliverables.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="steps" aria-labelledby="steps-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker" data-i18n="steps.kicker">How it works</p>
+        <h2 id="steps-title" data-i18n="steps.title">What happens under the hood?</h2>
+        <p class="section-intro" data-i18n="steps.intro">Four simple steps take you from launch to your first P2P session.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3 data-i18n="s1.title">Connect</h3>
+          <p data-i18n="s1.text">Ares joins the serverless P2P network by combining hybrid technology and encrypted supernodes.</p>
+        </article>
+        <article class="step">
+          <h3 data-i18n="s2.title">Share &amp; search</h3>
+          <p data-i18n="s2.text">Add shared folders, filter by file type and run keyword searches across the network.</p>
+        </article>
+        <article class="step">
+          <h3 data-i18n="s3.title">Download</h3>
+          <p data-i18n="s3.text">Your file is fetched from multiple peers, segment by segment, with automatic resume.</p>
+        </article>
+        <article class="step">
+          <h3 data-i18n="s4.title">Chat &amp; enjoy</h3>
+          <p data-i18n="s4.text">Open an encrypted room, share a file in chat or play media in the built-in player.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="security" aria-labelledby="security-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker" data-i18n="security.kicker">Security &amp; transparency</p>
+        <h2 id="security-title" data-i18n="security.title">Clear choices, clearly stated limits</h2>
+        <p class="section-intro" data-i18n="security.intro">Ares 2.6.0 follows practical principles: encryption by default, honest boundaries and no false sense of security.</p>
+      </div>
+      <div class="security-grid">
+        <article class="security-card">
+          <div class="security-title"><svg><use href="#i-lock"></use></svg><h3 data-i18n="sec1.title">Encrypted exchanges</h3></div>
+          <p data-i18n-html="sec1.text">Chat rooms establish a secure channel using <strong>ECDH-P256</strong>, <strong>HKDF-SHA256</strong> and <strong>AES-256-GCM</strong>. Every frame is sealed and authenticated; no plaintext fallback is allowed.</p>
+        </article>
+        <article class="security-card">
+          <div class="security-title"><svg><use href="#i-shield"></use></svg><h3 data-i18n="sec2.title">Fail-closed IP protection</h3></div>
+          <p data-i18n-html="sec2.text"><strong>When active</strong>, only TCP connections through the selected SOCKS5 proxy are allowed: UDP, direct DNS, incoming connections, direct rooms and encrypted supernode mode are blocked. The displayed IP is masked and the proxy can be tested before use.</p>
+          <div class="notice" data-i18n-html="sec2.notice"><strong>Good to know:</strong> this protection is enforced at the Ares application level. It is not a system VPN and does not cover other software. I2P and Freenet are shown as unsupported.</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker" data-i18n="start.kicker">Quick start</p>
+        <h2 id="start-title" data-i18n="start.title">Get started with Ares Galaxy 2.6.0</h2>
+        <p class="section-intro" data-i18n="start.intro">Choose the installer for a standard setup or the portable archive to try it without installing.</p>
+      </div>
+      <div class="start-grid">
+        <article class="start-card">
+          <h3 data-i18n="sc1.title">1. Pick your package</h3>
+          <p data-i18n="sc1.text">All deliverables are available in the version 2.6.0 distribution folder.</p>
+          <ul class="file-list">
+            <li><svg><use href="#i-file"></use></svg> AresGalaxy-2.6.0-Setup.exe</li>
+            <li><svg><use href="#i-file"></use></svg> AresGalaxy-2.6.0-Portable.zip</li>
+            <li><svg><use href="#i-file"></use></svg> SHA256SUMS.txt</li>
+          </ul>
+        </article>
+        <article class="start-card">
+          <h3 data-i18n="sc2.title">2. Launch and connect</h3>
+          <p data-i18n-html="sc2.text">Start Ares and wait for the title bar to show <strong>Connection established</strong>. Then open the control panel to check network status and, if needed, enable IP protection in the network settings.</p>
+        </article>
+        <article class="start-card">
+          <h3 data-i18n="sc3.title">3. Explore and exchange</h3>
+          <p data-i18n="sc3.text">Drop files into a shared folder, open the chat rooms section to host or join a conversation, then let the built-in player handle your media. Keyword search and file-type filters help you find what you need quickly.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true"><img src="assets/ares-galaxy-logo.png" alt="" width="40" height="40"></span>
+      <span>Ares Galaxy P2P 2.6.0</span>
+    </div>
+    <div class="footer-note" data-i18n="footer.note">Reminder: respect the law of your country and copyright. Only share files that are free of rights or for which you hold the necessary authorization.</div>
+  </div>
+</footer>
+
+<script src="assets/lang/en.js"></script>
+<script src="assets/lang/ar.js"></script>
+<script src="assets/lang/zh.js"></script>
+<script src="assets/lang/cs.js"></script>
+<script src="assets/lang/da.js"></script>
+<script src="assets/lang/nl.js"></script>
+<script src="assets/lang/fi.js"></script>
+<script src="assets/lang/fr.js"></script>
+<script src="assets/lang/de.js"></script>
+<script src="assets/lang/it.js"></script>
+<script src="assets/lang/ja.js"></script>
+<script src="assets/lang/ky.js"></script>
+<script src="assets/lang/pl.js"></script>
+<script src="assets/lang/pt.js"></script>
+<script src="assets/lang/ru.js"></script>
+<script src="assets/lang/sk.js"></script>
+<script src="assets/lang/es.js"></script>
+<script src="assets/lang/sv.js"></script>
+<script src="assets/lang/tr.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
