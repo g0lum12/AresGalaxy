@@ -762,19 +762,34 @@
   .start-card p { margin: 0; color: var(--muted); font-size: 0.87rem; line-height: 1.63; }
   .file-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
   .file-list li {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 8px 10px;
+    padding: 0;
     border-radius: 9px;
     background: rgba(3, 12, 34, 0.62);
     border: 1px solid rgba(120, 185, 255, 0.16);
+    overflow-wrap: anywhere;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .file-list li:hover { border-color: rgba(150, 205, 255, 0.55); background: rgba(12, 40, 92, 0.72); }
+  .file-link {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 9px;
+    padding: 8px 10px;
+    color: #dce9fa;
+    text-decoration: none;
     font-family: var(--mono);
     font-size: 0.76rem;
-    color: #dce9fa;
-    overflow-wrap: anywhere;
   }
-  .file-list svg { width: 14px; height: 14px; flex: 0 0 auto; color: var(--yellow); }
+  .file-link:focus-visible { outline: 2px solid #ffd166; outline-offset: 2px; border-radius: 8px; }
+  .file-link svg { width: 14px; height: 14px; flex: 0 0 auto; color: var(--yellow); }
+  .file-meta {
+    margin-inline-start: auto;
+    font-family: var(--font);
+    font-size: 0.7rem;
+    color: #9fb8da;
+  }
+  .file-list a::after { content: none; }
 
   /* Footer */
   footer {
@@ -868,6 +883,8 @@
     strong, .overview-copy strong, .security-card strong, .notice strong { color: #101820 !important; }
     p, .feature-card p, .pillar p, .step p, .security-card p, .start-card p, .merit-item span, .overview-copy p { color: #33414f !important; }
     .chip, .feature-tags span, .file-list li, .notice { color: #24303b !important; background: #f4f7fa !important; border-color: #d7e0e8 !important; }
+    .file-link { color: #24303b !important; }
+    .file-meta { color: #4a5a6a !important; }
   }
 </style>
 </head>
@@ -971,8 +988,9 @@
           <h1 id="hero-title"><span data-i18n="hero.title1">P2P sharing,</span><br><span class="gradient-text" data-i18n="hero.title2">reimagined for Windows.</span></h1>
           <p class="hero-lead" data-i18n="hero.lead">Ares Galaxy P2P 2.6.0 is a modernized edition of the classic Ares client, rebuilt for Windows 11. Keep search, file sharing, chat rooms and streaming — powered by true serverless P2P, hybrid technology and encrypted supernodes, with optional fail-closed IP protection.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#features"><span data-i18n="hero.ctaFeatures">Explore the features</span> <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-            <a class="btn btn-ghost" href="#start" data-i18n="hero.ctaStart">Quick start</a>
+            <a class="btn btn-primary" href="https://github.com/g0lum12/AresGalaxy/raw/main/AresGalaxy-2.6.0-Setup.exe"><svg aria-hidden="true"><use href="#i-download"></use></svg> <span data-i18n="dl.setup">Download installer</span></a>
+            <a class="btn btn-ghost" href="https://github.com/g0lum12/AresGalaxy/raw/main/AresGalaxy-2.6.0-Portable.zip"><svg aria-hidden="true"><use href="#i-file"></use></svg> <span data-i18n="dl.portable">Portable ZIP</span></a>
+            <a class="btn btn-ghost" href="#features"><span data-i18n="hero.ctaFeatures">Explore the features</span> <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
           </div>
           <div class="hero-badges">
             <span class="chip"><svg aria-hidden="true"><use href="#i-lock"></use></svg> <span data-i18n="hero.chip1">AEAD encryption</span></span>
@@ -1173,11 +1191,11 @@
       <div class="start-grid">
         <article class="start-card">
           <h3 data-i18n="sc1.title">1. Pick your package</h3>
-          <p data-i18n="sc1.text">All deliverables are available in the version 2.6.0 distribution folder.</p>
+          <p data-i18n="sc1.text">Download the installer, the portable archive or the checksums directly from GitHub.</p>
           <ul class="file-list">
-            <li><svg><use href="#i-file"></use></svg> AresGalaxy-2.6.0-Setup.exe</li>
-            <li><svg><use href="#i-file"></use></svg> AresGalaxy-2.6.0-Portable.zip</li>
-            <li><svg><use href="#i-file"></use></svg> SHA256SUMS.txt</li>
+            <li><a class="file-link" href="https://github.com/g0lum12/AresGalaxy/raw/main/AresGalaxy-2.6.0-Setup.exe"><svg aria-hidden="true"><use href="#i-download"></use></svg> <span>AresGalaxy-2.6.0-Setup.exe</span> <span class="file-meta" data-i18n="dl.metaSetup">Installer · 29.6 MB</span></a></li>
+            <li><a class="file-link" href="https://github.com/g0lum12/AresGalaxy/raw/main/AresGalaxy-2.6.0-Portable.zip"><svg aria-hidden="true"><use href="#i-download"></use></svg> <span>AresGalaxy-2.6.0-Portable.zip</span> <span class="file-meta" data-i18n="dl.metaPortable">Portable archive · 41.8 MB</span></a></li>
+            <li><a class="file-link" href="https://github.com/g0lum12/AresGalaxy/raw/main/SHA256SUMS.txt"><svg aria-hidden="true"><use href="#i-file"></use></svg> <span>SHA256SUMS.txt</span> <span class="file-meta" data-i18n="dl.metaSums">SHA-256 checksums</span></a></li>
           </ul>
         </article>
         <article class="start-card">
