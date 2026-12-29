@@ -14,15 +14,15 @@ A self-contained static site (`index.html` + `assets/`): 19 languages, English b
 
 | File | Description | Size |
 | --- | --- | --- |
-| [AresGalaxy-2.6.0-Setup.exe](AresGalaxy-2.6.0-Setup.exe) | Windows installer (signed) | 29,607,408 bytes |
-| [AresGalaxy-2.6.0-Portable.zip](AresGalaxy-2.6.0-Portable.zip) | Portable build — extract and run `Ares.exe` | 41,753,624 bytes |
+| [AresGalaxy-2.6.0-Setup.exe](AresGalaxy-2.6.0-Setup.exe) | Windows installer (signed) | 43,855,952 bytes |
+| [AresGalaxy-2.6.0-Portable.zip](AresGalaxy-2.6.0-Portable.zip) | Portable build — extract and run `Ares.exe` | 63,834,914 bytes |
 | [SHA256SUMS.txt](SHA256SUMS.txt) | SHA-256 checksums | — |
 
 ### SHA-256
 
 ```text
-1A2FCE4EE24EE31170014C4B685F0A8A01ABABAA46C45CF6A4A752BA28A1A069  AresGalaxy-2.6.0-Setup.exe
-E0A40670AE58016E46EDC9F2AFE500BFB64CD519DD5C43226192583EDBC5BBFA  AresGalaxy-2.6.0-Portable.zip
+667D7E14BD376C3811B8FC92A5CBE610E00345B538387197EF34B1E1C4EF7F2A  AresGalaxy-2.6.0-Setup.exe
+3C55373F5AD7A25EA8B2B0F3FB9722D8EAB8B947A1290DC40E3044DB707323C3  AresGalaxy-2.6.0-Portable.zip
 ```
 
 Verify on Windows (PowerShell or Command Prompt):
